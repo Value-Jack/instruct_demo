@@ -1,0 +1,922 @@
+{
+  "title": "FeatherInstruct: Lightweight Instruction TTS Demo",
+  "systems": [
+    {
+      "key": "ground_truth",
+      "label": "Ground Truth",
+      "ours": false
+    },
+    {
+      "key": "promptttspp",
+      "label": "PromptTTS++",
+      "ours": false
+    },
+    {
+      "key": "prompttts",
+      "label": "PromptTTS",
+      "ours": false
+    },
+    {
+      "key": "promptstyle",
+      "label": "PromptStyle",
+      "ours": false
+    },
+    {
+      "key": "parler_tts_mini",
+      "label": "Parler-TTS Mini",
+      "ours": false
+    },
+    {
+      "key": "voxinstruct",
+      "label": "VoxInstruct",
+      "ours": false
+    },
+    {
+      "key": "featherinstruct",
+      "label": "FeatherInstruct (Ours)",
+      "ours": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "01_textrol_0252",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0252",
+      "text": "All this have we won by our labor.",
+      "style_prompt": "Speaking at a regular pace, her wrathful pitch is high.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/01_textrol_0252/ground_truth.mp3",
+          "duration_s": 2.7
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/01_textrol_0252/promptttspp.mp3",
+          "duration_s": 2.25
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/01_textrol_0252/prompttts.mp3",
+          "duration_s": 1.61
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/01_textrol_0252/promptstyle.mp3",
+          "duration_s": 2.12
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/01_textrol_0252/parler_tts_mini.mp3",
+          "duration_s": 2.24
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/01_textrol_0252/voxinstruct.mp3",
+          "duration_s": 2.83
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/01_textrol_0252/featherinstruct.mp3",
+          "duration_s": 2.16
+        }
+      }
+    },
+    {
+      "id": "02_textrol_0583",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0583",
+      "text": "All this have we won by our labor.",
+      "style_prompt": "A startled female treble engages in dialogue at a standard speaking speed.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/02_textrol_0583/ground_truth.mp3",
+          "duration_s": 2.92
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/02_textrol_0583/promptttspp.mp3",
+          "duration_s": 2.3
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/02_textrol_0583/prompttts.mp3",
+          "duration_s": 1.65
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/02_textrol_0583/promptstyle.mp3",
+          "duration_s": 1.51
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/02_textrol_0583/parler_tts_mini.mp3",
+          "duration_s": 2.17
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/02_textrol_0583/voxinstruct.mp3",
+          "duration_s": 2.91
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/02_textrol_0583/featherinstruct.mp3",
+          "duration_s": 2.4
+        }
+      }
+    },
+    {
+      "id": "03_textrol_0385",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0385",
+      "text": "Hannibal come see you.",
+      "style_prompt": "With a high pitch, the joyful male speaker's words resonated at a regular speaking speed, carrying a touch of low energy.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/03_textrol_0385/ground_truth.mp3",
+          "duration_s": 1.9
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/03_textrol_0385/promptttspp.mp3",
+          "duration_s": 1.26
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/03_textrol_0385/prompttts.mp3",
+          "duration_s": 1.03
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/03_textrol_0385/promptstyle.mp3",
+          "duration_s": 1.08
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/03_textrol_0385/parler_tts_mini.mp3",
+          "duration_s": 1.52
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/03_textrol_0385/voxinstruct.mp3",
+          "duration_s": 2.03
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/03_textrol_0385/featherinstruct.mp3",
+          "duration_s": 1.68
+        }
+      }
+    },
+    {
+      "id": "04_textrol_0490",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0490",
+      "text": "No admits except on party business.",
+      "style_prompt": "Despite low energy, her delighted high-pitched voice complements her normal speaking speed.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/04_textrol_0490/ground_truth.mp3",
+          "duration_s": 2.53
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/04_textrol_0490/promptttspp.mp3",
+          "duration_s": 2.64
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/04_textrol_0490/prompttts.mp3",
+          "duration_s": 1.85
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/04_textrol_0490/promptstyle.mp3",
+          "duration_s": 2.15
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/04_textrol_0490/parler_tts_mini.mp3",
+          "duration_s": 2.45
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/04_textrol_0490/voxinstruct.mp3",
+          "duration_s": 2.91
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/04_textrol_0490/featherinstruct.mp3",
+          "duration_s": 2.8
+        }
+      }
+    },
+    {
+      "id": "05_textrol_0588",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0588",
+      "text": "Who an impetuous boy he is!",
+      "style_prompt": "The downcast male voice resonated with a deep, low-pitched tone, its slow speaking speed reflecting a profound lack of energy.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/05_textrol_0588/ground_truth.mp3",
+          "duration_s": 2.75
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/05_textrol_0588/promptttspp.mp3",
+          "duration_s": 1.72
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/05_textrol_0588/prompttts.mp3",
+          "duration_s": 1.37
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/05_textrol_0588/promptstyle.mp3",
+          "duration_s": 1.75
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/05_textrol_0588/parler_tts_mini.mp3",
+          "duration_s": 3.03
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/05_textrol_0588/voxinstruct.mp3",
+          "duration_s": 1.72
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/05_textrol_0588/featherinstruct.mp3",
+          "duration_s": 2.48
+        }
+      }
+    },
+    {
+      "id": "06_textrol_0230",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0230",
+      "text": "I did go, and made many many prisoners.",
+      "style_prompt": "Speaking with a deep tone and natural speech speed, the disconsolate male speaker emits an air of low vitality.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/06_textrol_0230/ground_truth.mp3",
+          "duration_s": 3.42
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/06_textrol_0230/promptttspp.mp3",
+          "duration_s": 3.2
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/06_textrol_0230/prompttts.mp3",
+          "duration_s": 2.04
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/06_textrol_0230/promptstyle.mp3",
+          "duration_s": 2.11
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/06_textrol_0230/parler_tts_mini.mp3",
+          "duration_s": 2.22
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/06_textrol_0230/voxinstruct.mp3",
+          "duration_s": 2.68
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/06_textrol_0230/featherinstruct.mp3",
+          "duration_s": 3.2
+        }
+      }
+    },
+    {
+      "id": "07_textrol_0426",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0426",
+      "text": "Your path goes south.",
+      "style_prompt": "The disconsolate man's low-pitched voice maintains a steady speaking speed, creating an overall aura of subdued vitality.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/07_textrol_0426/ground_truth.mp3",
+          "duration_s": 1.82
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/07_textrol_0426/promptttspp.mp3",
+          "duration_s": 1.62
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/07_textrol_0426/prompttts.mp3",
+          "duration_s": 0.97
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/07_textrol_0426/promptstyle.mp3",
+          "duration_s": 1.11
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/07_textrol_0426/parler_tts_mini.mp3",
+          "duration_s": 1.3
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/07_textrol_0426/voxinstruct.mp3",
+          "duration_s": 1.44
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/07_textrol_0426/featherinstruct.mp3",
+          "duration_s": 1.92
+        }
+      }
+    },
+    {
+      "id": "08_textrol_0553",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0553",
+      "text": "Hannibal came to see you.",
+      "style_prompt": "The man's tone remains steady as he speaks at a regular tempo, emitting a sense of fatigue in his dumbfounded energy.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/08_textrol_0553/ground_truth.mp3",
+          "duration_s": 2.26
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/08_textrol_0553/promptttspp.mp3",
+          "duration_s": 1.51
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/08_textrol_0553/prompttts.mp3",
+          "duration_s": 1.17
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/08_textrol_0553/promptstyle.mp3",
+          "duration_s": 1.19
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/08_textrol_0553/parler_tts_mini.mp3",
+          "duration_s": 1.47
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/08_textrol_0553/voxinstruct.mp3",
+          "duration_s": 1.77
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/08_textrol_0553/featherinstruct.mp3",
+          "duration_s": 2.0
+        }
+      }
+    },
+    {
+      "id": "09_textrol_0232",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0232",
+      "text": "Nancy is not sure how she feels.",
+      "style_prompt": "A woman's subdued utterance maintains a high key.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/09_textrol_0232/ground_truth.mp3",
+          "duration_s": 3.8
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/09_textrol_0232/promptttspp.mp3",
+          "duration_s": 2.68
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/09_textrol_0232/prompttts.mp3",
+          "duration_s": 1.61
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/09_textrol_0232/promptstyle.mp3",
+          "duration_s": 2.13
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/09_textrol_0232/parler_tts_mini.mp3",
+          "duration_s": 1.99
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/09_textrol_0232/voxinstruct.mp3",
+          "duration_s": 2.16
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/09_textrol_0232/featherinstruct.mp3",
+          "duration_s": 2.4
+        }
+      }
+    },
+    {
+      "id": "10_textrol_0290",
+      "benchmark": "TextrolSpeech",
+      "source_id": "textrol_0290",
+      "text": "The wind was coming from all directions.",
+      "style_prompt": "Despite low energy, her voice remains high-pitched and aligned with a normal pace.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/10_textrol_0290/ground_truth.mp3",
+          "duration_s": 2.56
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/10_textrol_0290/promptttspp.mp3",
+          "duration_s": 2.73
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/10_textrol_0290/prompttts.mp3",
+          "duration_s": 1.97
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/10_textrol_0290/promptstyle.mp3",
+          "duration_s": 1.97
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/10_textrol_0290/parler_tts_mini.mp3",
+          "duration_s": 2.46
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/10_textrol_0290/voxinstruct.mp3",
+          "duration_s": 2.64
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/10_textrol_0290/featherinstruct.mp3",
+          "duration_s": 3.6
+        }
+      }
+    },
+    {
+      "id": "11_DSD_en_476",
+      "benchmark": "InstructTTSEval (DSD)",
+      "source_id": "DSD_en_476",
+      "text": "You guys don't understand. Without bees, there's no flowers. No flowers, no gardeners. No gardeners, no job. And one other thing. No bees, all life on Earth will cease to exist.",
+      "style_prompt": "Express words in a rhythmic yet uneven pattern, beginning slightly choppy and fast; transition to a steadier pace for explanations, ensuring that clarity and distinctness are paramount during the final slow, deliberate statement.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/11_DSD_en_476/ground_truth.mp3",
+          "duration_s": 12.05
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/11_DSD_en_476/promptttspp.mp3",
+          "duration_s": 14.78
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/11_DSD_en_476/prompttts.mp3",
+          "duration_s": 8.28
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/11_DSD_en_476/promptstyle.mp3",
+          "duration_s": 10.88
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/11_DSD_en_476/parler_tts_mini.mp3",
+          "duration_s": 12.52
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/11_DSD_en_476/voxinstruct.mp3",
+          "duration_s": 10.84
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/11_DSD_en_476/featherinstruct.mp3",
+          "duration_s": 15.04
+        }
+      }
+    },
+    {
+      "id": "12_DSD_en_585",
+      "benchmark": "InstructTTSEval (DSD)",
+      "source_id": "DSD_en_585",
+      "text": "Look to your file, you've got a very good case. Make an appeal, let the justice system take its course. Men in wigs showing off in carts isn't justice.",
+      "style_prompt": "Channel an outspoken style that resonates with frustration, blending intense emotion with a commanding presence that captivates the audience.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/12_DSD_en_585/ground_truth.mp3",
+          "duration_s": 10.55
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/12_DSD_en_585/promptttspp.mp3",
+          "duration_s": 10.62
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/12_DSD_en_585/prompttts.mp3",
+          "duration_s": 7.77
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/12_DSD_en_585/promptstyle.mp3",
+          "duration_s": 7.76
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/12_DSD_en_585/parler_tts_mini.mp3",
+          "duration_s": 10.59
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/12_DSD_en_585/voxinstruct.mp3",
+          "duration_s": 8.48
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/12_DSD_en_585/featherinstruct.mp3",
+          "duration_s": 8.88
+        }
+      }
+    },
+    {
+      "id": "13_DSD_en_172",
+      "benchmark": "InstructTTSEval (DSD)",
+      "source_id": "DSD_en_172",
+      "text": "Is it? Oh man, the movie was over an hour ago!",
+      "style_prompt": "Begin with a tone that conveys initial curiosity, and as you progress, let it metamorphose into an exclamatory descent suffused with mild exasperation, ensuring the voice is clear, articulate, and carries an expressive informality in every nuance.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/13_DSD_en_172/ground_truth.mp3",
+          "duration_s": 3.71
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/13_DSD_en_172/promptttspp.mp3",
+          "duration_s": 3.51
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/13_DSD_en_172/prompttts.mp3",
+          "duration_s": 2.2
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/13_DSD_en_172/promptstyle.mp3",
+          "duration_s": 3.68
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/13_DSD_en_172/parler_tts_mini.mp3",
+          "duration_s": 2.84
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/13_DSD_en_172/voxinstruct.mp3",
+          "duration_s": 3.12
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/13_DSD_en_172/featherinstruct.mp3",
+          "duration_s": 4.56
+        }
+      }
+    },
+    {
+      "id": "14_DSD_en_680",
+      "benchmark": "InstructTTSEval (DSD)",
+      "source_id": "DSD_en_680",
+      "text": "Oh my God, Fez, listen to what Donna wrote. It's from a few weeks ago. Hyde hired this new guy Randy at the record store and he's really cute. Donna thinks Randy's cute. Can you believe this?",
+      "style_prompt": "Radiate a bright, extroverted personality by employing a high-pitched female voice, ensuring a fluid yet animated delivery that excites with hints of surprise.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/14_DSD_en_680/ground_truth.mp3",
+          "duration_s": 12.0
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/14_DSD_en_680/promptttspp.mp3",
+          "duration_s": 13.14
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/14_DSD_en_680/prompttts.mp3",
+          "duration_s": 9.57
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/14_DSD_en_680/promptstyle.mp3",
+          "duration_s": 11.77
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/14_DSD_en_680/parler_tts_mini.mp3",
+          "duration_s": 15.16
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/14_DSD_en_680/voxinstruct.mp3",
+          "duration_s": 10.24
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/14_DSD_en_680/featherinstruct.mp3",
+          "duration_s": 11.68
+        }
+      }
+    },
+    {
+      "id": "15_DSD_en_586",
+      "benchmark": "InstructTTSEval (DSD)",
+      "source_id": "DSD_en_586",
+      "text": "Ever since you told me about this thing, this thing that you do, I have tried to act like everything's okay, but it's not. Stealing and lying? Matt, you're better than this.",
+      "style_prompt": "Articulate your words with precision, allowing a bright voice quality to shine through, but adopt a strained and sharp overtone as strong emotions rise and frustrations become apparent.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/15_DSD_en_586/ground_truth.mp3",
+          "duration_s": 11.54
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/15_DSD_en_586/promptttspp.mp3",
+          "duration_s": 11.17
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/15_DSD_en_586/prompttts.mp3",
+          "duration_s": 7.89
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/15_DSD_en_586/promptstyle.mp3",
+          "duration_s": 8.65
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/15_DSD_en_586/parler_tts_mini.mp3",
+          "duration_s": 10.97
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/15_DSD_en_586/voxinstruct.mp3",
+          "duration_s": 8.64
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/15_DSD_en_586/featherinstruct.mp3",
+          "duration_s": 11.92
+        }
+      }
+    },
+    {
+      "id": "16_RP_en_404",
+      "benchmark": "InstructTTSEval (RP)",
+      "source_id": "RP_en_404",
+      "text": "Dead pets! You stupid fool! Well, we've tried it your way. Now we're going to do it mine.",
+      "style_prompt": "On the throne, the villainous queen declares her iron will to the court.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/16_RP_en_404/ground_truth.mp3",
+          "duration_s": 7.49
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/16_RP_en_404/promptttspp.mp3",
+          "duration_s": 5.99
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/16_RP_en_404/prompttts.mp3",
+          "duration_s": 4.16
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/16_RP_en_404/promptstyle.mp3",
+          "duration_s": 4.48
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/16_RP_en_404/parler_tts_mini.mp3",
+          "duration_s": 5.48
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/16_RP_en_404/voxinstruct.mp3",
+          "duration_s": 5.36
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/16_RP_en_404/featherinstruct.mp3",
+          "duration_s": 6.56
+        }
+      }
+    },
+    {
+      "id": "17_RP_en_234",
+      "benchmark": "InstructTTSEval (RP)",
+      "source_id": "RP_en_234",
+      "text": "You are a miserable person. You barely have a job and you're completely dysfunctional when it comes to communicating with people.",
+      "style_prompt": "Enact the resolute spirit of a passionate activist confronting injustice, speaking with the undeniable urgency of conviction and anger.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/17_RP_en_234/ground_truth.mp3",
+          "duration_s": 6.58
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/17_RP_en_234/promptttspp.mp3",
+          "duration_s": 7.73
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/17_RP_en_234/prompttts.mp3",
+          "duration_s": 6.39
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/17_RP_en_234/promptstyle.mp3",
+          "duration_s": 5.92
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/17_RP_en_234/parler_tts_mini.mp3",
+          "duration_s": 6.84
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/17_RP_en_234/voxinstruct.mp3",
+          "duration_s": 6.04
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/17_RP_en_234/featherinstruct.mp3",
+          "duration_s": 7.2
+        }
+      }
+    },
+    {
+      "id": "18_RP_en_695",
+      "benchmark": "InstructTTSEval (RP)",
+      "source_id": "RP_en_695",
+      "text": "Of course I don't! Why'd you have to do this? Why'd you have to say things like that? I've just poured out my heart and my soul.",
+      "style_prompt": "Convey the righteous anger of a passionate activist defending a cause, your voice starting high and intense, slowly shifting to a plea for understanding.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/18_RP_en_695/ground_truth.mp3",
+          "duration_s": 7.42
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/18_RP_en_695/promptttspp.mp3",
+          "duration_s": 6.68
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/18_RP_en_695/prompttts.mp3",
+          "duration_s": 5.77
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/18_RP_en_695/promptstyle.mp3",
+          "duration_s": 6.23
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/18_RP_en_695/parler_tts_mini.mp3",
+          "duration_s": 9.74
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/18_RP_en_695/voxinstruct.mp3",
+          "duration_s": 7.24
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/18_RP_en_695/featherinstruct.mp3",
+          "duration_s": 8.56
+        }
+      }
+    },
+    {
+      "id": "19_RP_en_78",
+      "benchmark": "InstructTTSEval (RP)",
+      "source_id": "RP_en_78",
+      "text": "No, you're all to blame. You disobeyed orders. You deviated from the plan. And if Hank hadn't left his post, that intruder would have been ours.",
+      "style_prompt": "Channel the assertive and expressive vibe of an articulate middle-aged adult sharing a furious, heated story as if talking to a close friend.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/19_RP_en_78/ground_truth.mp3",
+          "duration_s": 7.66
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/19_RP_en_78/promptttspp.mp3",
+          "duration_s": 10.5
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/19_RP_en_78/prompttts.mp3",
+          "duration_s": 7.57
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/19_RP_en_78/promptstyle.mp3",
+          "duration_s": 7.92
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/19_RP_en_78/parler_tts_mini.mp3",
+          "duration_s": 10.17
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/19_RP_en_78/voxinstruct.mp3",
+          "duration_s": 7.96
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/19_RP_en_78/featherinstruct.mp3",
+          "duration_s": 9.52
+        }
+      }
+    },
+    {
+      "id": "20_RP_en_416",
+      "benchmark": "InstructTTSEval (RP)",
+      "source_id": "RP_en_416",
+      "text": "Please don't give me speeches, okay? If it works, what if it doesn't? What if they find out he's wearing a wire?",
+      "style_prompt": "Bring to life the energy of a news reporter who maintains an assertive, clear presence, even when hastened by breaking news, capturing the listener's attention with a lively and vivid American English flow.",
+      "clips": {
+        "ground_truth": {
+          "label": "Ground Truth",
+          "mp3": "mp3/20_RP_en_416/ground_truth.mp3",
+          "duration_s": 5.89
+        },
+        "promptttspp": {
+          "label": "PromptTTS++",
+          "mp3": "mp3/20_RP_en_416/promptttspp.mp3",
+          "duration_s": 6.75
+        },
+        "prompttts": {
+          "label": "PromptTTS",
+          "mp3": "mp3/20_RP_en_416/prompttts.mp3",
+          "duration_s": 5.13
+        },
+        "promptstyle": {
+          "label": "PromptStyle",
+          "mp3": "mp3/20_RP_en_416/promptstyle.mp3",
+          "duration_s": 5.24
+        },
+        "parler_tts_mini": {
+          "label": "Parler-TTS Mini",
+          "mp3": "mp3/20_RP_en_416/parler_tts_mini.mp3",
+          "duration_s": 6.49
+        },
+        "voxinstruct": {
+          "label": "VoxInstruct",
+          "mp3": "mp3/20_RP_en_416/voxinstruct.mp3",
+          "duration_s": 6.52
+        },
+        "featherinstruct": {
+          "label": "FeatherInstruct (Ours)",
+          "mp3": "mp3/20_RP_en_416/featherinstruct.mp3",
+          "duration_s": 6.0
+        }
+      }
+    }
+  ]
+}

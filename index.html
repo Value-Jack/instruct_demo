@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FeatherInstruct — Audio Demo</title>
+  <style>
+    :root {
+      --bg: #f6f8f8;
+      --card: #ffffff;
+      --ink: #142428;
+      --muted: #56696e;
+      --line: #dfe7e5;
+      --teal: #157a6e;
+      --teal-dark: #0e5950;
+      --teal-soft: #eaf7f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      background: linear-gradient(135deg, #0d4740 0%, #17786c 100%);
+      color: #fff;
+      padding: 34px 20px 30px;
+    }
+    .wrap {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    header p {
+      margin: 0;
+      max-width: 920px;
+      opacity: 0.92;
+      font-size: 14.5px;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 248, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    nav .wrap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .nav-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    main {
+      padding: 24px 0 64px;
+    }
+    section {
+      margin-bottom: 36px;
+    }
+    .sec-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: var(--teal-dark);
+    }
+    .sec-desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .case {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(16, 36, 40, 0.04);
+    }
+    .case-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .case-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .bm-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+    .prompt-box {
+      background: #f8fbfa;
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 13px;
+      margin-bottom: 13px;
+    }
+    .prompt-row {
+      display: flex;
+      gap: 10px;
+      margin: 3px 0;
+      font-size: 13.5px;
+    }
+    .prompt-row .k {
+      flex: 0 0 92px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    .prompt-row .v {
+      flex: 1;
+      color: var(--ink);
+    }
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(156px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .cell {
+      border: 1px solid #e2eae7;
+      border-radius: 9px;
+      padding: 8px 9px;
+      background: #fff;
+    }
+    .cell.ours {
+      border: 1.5px solid var(--teal);
+      background: var(--teal-soft);
+    }
+    .sys-lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #2c4044;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cell.ours .sys-lbl {
+      color: var(--teal-dark);
+    }
+    audio {
+      width: 100%;
+      height: 32px;
+      display: block;
+    }
+    @media (max-width: 1180px) {
+      .audio-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .prompt-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .prompt-row .k {
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="kicker">Anonymous ACL Submission · Audio Demo</div>
+      <h1>FeatherInstruct: Lightweight Instruction TTS with Compact Style Encoding and Single-Pass Synthesis</h1>
+      <p>Side-by-side audio comparisons across Ground Truth, five instruction-TTS baselines (PromptTTS++, PromptTTS, PromptStyle, Parler-TTS Mini, VoxInstruct), and FeatherInstruct (22.8M prompt encoder, single-pass 6L synthesizer, 0.55&times; real-time on 1 CPU thread).</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <div class="nav-links">
+        <a href="#textrol">Part 1 · TextrolSpeech (10 Samples)</a>
+        <a href="#instructttseval">Part 2 · InstructTTSEval DSD &amp; RP (10 Samples)</a>
+      </div>
+      <div class="nav-note">Tip: Use headphones. All systems are loudness-aligned per benchmark for fair comparison.</div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="textrol">
+      <h2 class="sec-title">Part 1 · Reference-Free Attribute Control (TextrolSpeech)</h2>
+      <p class="sec-desc">Synthesized purely from target text and natural-language style prompts without reference audio.</p>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 01</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">All this have we won by our labor.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Speaking at a regular pace, her wrathful pitch is high.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/01_textrol_0252/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/01_textrol_0252/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/01_textrol_0252/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/01_textrol_0252/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/01_textrol_0252/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/01_textrol_0252/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/01_textrol_0252/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 02</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">All this have we won by our labor.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">A startled female treble engages in dialogue at a standard speaking speed.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/02_textrol_0583/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/02_textrol_0583/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/02_textrol_0583/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/02_textrol_0583/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/02_textrol_0583/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/02_textrol_0583/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/02_textrol_0583/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 03</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Hannibal come see you.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">With a high pitch, the joyful male speaker&#x27;s words resonated at a regular speaking speed, carrying a touch of low energy.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/03_textrol_0385/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/03_textrol_0385/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/03_textrol_0385/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/03_textrol_0385/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/03_textrol_0385/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/03_textrol_0385/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/03_textrol_0385/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 04</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">No admits except on party business.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Despite low energy, her delighted high-pitched voice complements her normal speaking speed.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/04_textrol_0490/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/04_textrol_0490/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/04_textrol_0490/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/04_textrol_0490/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/04_textrol_0490/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/04_textrol_0490/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/04_textrol_0490/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 05</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Who an impetuous boy he is!</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">The downcast male voice resonated with a deep, low-pitched tone, its slow speaking speed reflecting a profound lack of energy.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/05_textrol_0588/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/05_textrol_0588/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/05_textrol_0588/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/05_textrol_0588/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/05_textrol_0588/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/05_textrol_0588/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/05_textrol_0588/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 06</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">I did go, and made many many prisoners.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Speaking with a deep tone and natural speech speed, the disconsolate male speaker emits an air of low vitality.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/06_textrol_0230/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/06_textrol_0230/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/06_textrol_0230/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/06_textrol_0230/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/06_textrol_0230/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/06_textrol_0230/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/06_textrol_0230/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 07</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Your path goes south.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">The disconsolate man&#x27;s low-pitched voice maintains a steady speaking speed, creating an overall aura of subdued vitality.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/07_textrol_0426/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/07_textrol_0426/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/07_textrol_0426/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/07_textrol_0426/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/07_textrol_0426/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/07_textrol_0426/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/07_textrol_0426/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 08</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Hannibal came to see you.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">The man&#x27;s tone remains steady as he speaks at a regular tempo, emitting a sense of fatigue in his dumbfounded energy.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/08_textrol_0553/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/08_textrol_0553/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/08_textrol_0553/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/08_textrol_0553/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/08_textrol_0553/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/08_textrol_0553/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/08_textrol_0553/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 09</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Nancy is not sure how she feels.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">A woman&#x27;s subdued utterance maintains a high key.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/09_textrol_0232/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/09_textrol_0232/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/09_textrol_0232/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/09_textrol_0232/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/09_textrol_0232/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/09_textrol_0232/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/09_textrol_0232/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 10</div>
+          <span class="bm-badge">TextrolSpeech</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">The wind was coming from all directions.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Despite low energy, her voice remains high-pitched and aligned with a normal pace.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/10_textrol_0290/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/10_textrol_0290/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/10_textrol_0290/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/10_textrol_0290/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/10_textrol_0290/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/10_textrol_0290/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/10_textrol_0290/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="instructttseval">
+      <h2 class="sec-title">Part 2 · Open-Ended Instruction Following (InstructTTSEval · DSD &amp; RP)</h2>
+      <p class="sec-desc">Free-form Direct Style Description (DSD) and Role-Playing (RP) prompts evaluated with strictly held-out neutral speaker references.</p>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 11</div>
+          <span class="bm-badge">InstructTTSEval (DSD)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">You guys don&#x27;t understand. Without bees, there&#x27;s no flowers. No flowers, no gardeners. No gardeners, no job. And one other thing. No bees, all life on Earth will cease to exist.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Express words in a rhythmic yet uneven pattern, beginning slightly choppy and fast; transition to a steadier pace for explanations, ensuring that clarity and distinctness are paramount during the final slow, deliberate statement.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/11_DSD_en_476/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/11_DSD_en_476/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/11_DSD_en_476/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/11_DSD_en_476/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/11_DSD_en_476/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/11_DSD_en_476/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/11_DSD_en_476/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 12</div>
+          <span class="bm-badge">InstructTTSEval (DSD)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Look to your file, you&#x27;ve got a very good case. Make an appeal, let the justice system take its course. Men in wigs showing off in carts isn&#x27;t justice.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Channel an outspoken style that resonates with frustration, blending intense emotion with a commanding presence that captivates the audience.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/12_DSD_en_585/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/12_DSD_en_585/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/12_DSD_en_585/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/12_DSD_en_585/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/12_DSD_en_585/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/12_DSD_en_585/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/12_DSD_en_585/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 13</div>
+          <span class="bm-badge">InstructTTSEval (DSD)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Is it? Oh man, the movie was over an hour ago!</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Begin with a tone that conveys initial curiosity, and as you progress, let it metamorphose into an exclamatory descent suffused with mild exasperation, ensuring the voice is clear, articulate, and carries an expressive informality in every nuance.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/13_DSD_en_172/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/13_DSD_en_172/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/13_DSD_en_172/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/13_DSD_en_172/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/13_DSD_en_172/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/13_DSD_en_172/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/13_DSD_en_172/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 14</div>
+          <span class="bm-badge">InstructTTSEval (DSD)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Oh my God, Fez, listen to what Donna wrote. It&#x27;s from a few weeks ago. Hyde hired this new guy Randy at the record store and he&#x27;s really cute. Donna thinks Randy&#x27;s cute. Can you believe this?</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Radiate a bright, extroverted personality by employing a high-pitched female voice, ensuring a fluid yet animated delivery that excites with hints of surprise.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/14_DSD_en_680/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/14_DSD_en_680/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/14_DSD_en_680/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/14_DSD_en_680/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/14_DSD_en_680/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/14_DSD_en_680/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/14_DSD_en_680/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 15</div>
+          <span class="bm-badge">InstructTTSEval (DSD)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Ever since you told me about this thing, this thing that you do, I have tried to act like everything&#x27;s okay, but it&#x27;s not. Stealing and lying? Matt, you&#x27;re better than this.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Articulate your words with precision, allowing a bright voice quality to shine through, but adopt a strained and sharp overtone as strong emotions rise and frustrations become apparent.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/15_DSD_en_586/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/15_DSD_en_586/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/15_DSD_en_586/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/15_DSD_en_586/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/15_DSD_en_586/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/15_DSD_en_586/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/15_DSD_en_586/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 16</div>
+          <span class="bm-badge">InstructTTSEval (RP)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Dead pets! You stupid fool! Well, we&#x27;ve tried it your way. Now we&#x27;re going to do it mine.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">On the throne, the villainous queen declares her iron will to the court.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/16_RP_en_404/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/16_RP_en_404/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/16_RP_en_404/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/16_RP_en_404/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/16_RP_en_404/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/16_RP_en_404/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/16_RP_en_404/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 17</div>
+          <span class="bm-badge">InstructTTSEval (RP)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">You are a miserable person. You barely have a job and you&#x27;re completely dysfunctional when it comes to communicating with people.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Enact the resolute spirit of a passionate activist confronting injustice, speaking with the undeniable urgency of conviction and anger.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/17_RP_en_234/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/17_RP_en_234/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/17_RP_en_234/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/17_RP_en_234/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/17_RP_en_234/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/17_RP_en_234/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/17_RP_en_234/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 18</div>
+          <span class="bm-badge">InstructTTSEval (RP)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Of course I don&#x27;t! Why&#x27;d you have to do this? Why&#x27;d you have to say things like that? I&#x27;ve just poured out my heart and my soul.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Convey the righteous anger of a passionate activist defending a cause, your voice starting high and intense, slowly shifting to a plea for understanding.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/18_RP_en_695/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/18_RP_en_695/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/18_RP_en_695/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/18_RP_en_695/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/18_RP_en_695/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/18_RP_en_695/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/18_RP_en_695/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 19</div>
+          <span class="bm-badge">InstructTTSEval (RP)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">No, you&#x27;re all to blame. You disobeyed orders. You deviated from the plan. And if Hank hadn&#x27;t left his post, that intruder would have been ours.</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Channel the assertive and expressive vibe of an articulate middle-aged adult sharing a furious, heated story as if talking to a close friend.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/19_RP_en_78/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/19_RP_en_78/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/19_RP_en_78/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/19_RP_en_78/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/19_RP_en_78/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/19_RP_en_78/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/19_RP_en_78/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-head">
+          <div class="case-title">Sample 20</div>
+          <span class="bm-badge">InstructTTSEval (RP)</span>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-row"><span class="k">Target Text</span><span class="v">Please don&#x27;t give me speeches, okay? If it works, what if it doesn&#x27;t? What if they find out he&#x27;s wearing a wire?</span></div>
+          <div class="prompt-row"><span class="k">Style Prompt</span><span class="v">Bring to life the energy of a news reporter who maintains an assertive, clear presence, even when hastened by breaking news, capturing the listener&#x27;s attention with a lively and vivid American English flow.</span></div>
+        </div>
+        <div class="audio-grid">
+          <div class="cell">
+            <div class="sys-lbl">Ground Truth</div>
+            <audio controls preload="none" src="./mp3/20_RP_en_416/ground_truth.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS++</div>
+            <audio controls preload="none" src="./mp3/20_RP_en_416/promptttspp.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptTTS</div>
+            <audio controls preload="none" src="./mp3/20_RP_en_416/prompttts.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">PromptStyle</div>
+            <audio controls preload="none" src="./mp3/20_RP_en_416/promptstyle.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">Parler-TTS Mini</div>
+            <audio controls preload="none" src="./mp3/20_RP_en_416/parler_tts_mini.mp3"></audio>
+          </div>
+          <div class="cell">
+            <div class="sys-lbl">VoxInstruct</div>
+            <audio controls preload="none" src="./mp3/20_RP_en_416/voxinstruct.mp3"></audio>
+          </div>
+          <div class="cell ours">
+            <div class="sys-lbl">FeatherInstruct (Ours)</div>
+            <audio controls preload="none" src="./mp3/20_RP_en_416/featherinstruct.mp3"></audio>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var active = null;
+      document.addEventListener('play', function (e) {
+        if (e.target && e.target.tagName === 'AUDIO') {
+          if (active && active !== e.target) active.pause();
+          active = e.target;
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>
